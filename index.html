@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf7f2" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Alchemy &amp; Brews — Coffee | Cocktails | Food</title>
+  <style>
+    /* ==========================================================================
+       1. THEME TOKENS (AM Warm Coffee Daylight & PM Roasted Evening)
+       ========================================================================== */
+    :root {
+      --topbar-h: 52px;
+      --sticky-menu-h: 108px;
+      --bg: #fbf7f2;
+      --bg-alt: #f2ebe1;
+      --card: #ffffff;
+      --glass: rgba(251, 247, 242, 0.92);
+      --text: #241914;
+      --text-2: #5e4b3f;
+      --muted: #8a7568;
+      --accent: #b86228;
+      --accent-hover: #9a4f1d;
+      --accent-soft: rgba(184, 98, 40, 0.12);
+      --border: rgba(36, 25, 20, 0.12);
+      --shadow: 0 4px 16px rgba(36, 25, 20, 0.08);
+      --shadow-lg: 0 -8px 30px rgba(36, 25, 20, 0.18);
+      --open-bg: #e3f5ea;
+      --open-text: #156b38;
+      --closed-bg: #fde8e8;
+      --closed-text: #a82424;
+      --veg-green: #16803d;
+      --egg-amber: #b45309;
+      --nonveg-red: #b91c1c;
+      --unknown-grey: #57534e;
+      --radius: 14px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #140f0c;
+      --bg-alt: #1e1713;
+      --card: #261d18;
+      --glass: rgba(20, 15, 12, 0.92);
+      --text: #f7efe6;
+      --text-2: #cbb9a8;
+      --muted: #988576;
+      --accent: #e08e45;
+      --accent-hover: #f09f56;
+      --accent-soft: rgba(224, 142, 69, 0.16);
+      --border: rgba(247, 239, 230, 0.12);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 -10px 34px rgba(0, 0, 0, 0.55);
+      --open-bg: rgba(34, 163, 88, 0.2);
+      --open-text: #6ee09c;
+      --closed-bg: rgba(224, 72, 72, 0.2);
+      --closed-text: #f58989;
+      --veg-green: #4ade80;
+      --egg-amber: #fbbf24;
+      --nonveg-red: #f87171;
+      --unknown-grey: #a8a29e;
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & ACCESSIBILITY
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    body {
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ==========================================================================
+       3. TOP BAR (Brand, EN/NE Toggle, AM/PM Switcher)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      min-height: 44px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+    .topbar-controls { display: flex; align-items: center; gap: 6px; }
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-toggle:active { transform: scale(0.96); }
+
+    /* ==========================================================================
+       4. HERO SECTION & HERO PHOTO OVERLAY
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 24px 16px 26px;
+      background:
+        radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 55%),
+        var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hero.has-photo { color: #f7efe6; }
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 12, 9, 0.76) 0%, rgba(16, 12, 9, 0.9) 100%);
+      z-index: 1;
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+    .status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .status-badge.is-open { background: var(--open-bg); color: var(--open-text); }
+    .status-badge.is-closed { background: var(--closed-bg); color: var(--closed-text); }
+    .status-pulse { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .hours-pill {
+      font-size: 0.78rem;
+      color: var(--text-2);
+      background: var(--card);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .hero.has-photo .hours-pill { background: rgba(20, 15, 12, 0.72); color: #f7efe6; border-color: rgba(255,255,255,0.22); }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 7vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .hero-tagline { font-size: 1.02rem; color: var(--text-2); margin-bottom: 4px; }
+    .hero.has-photo .hero-tagline { color: #e9ddd1; }
+    .hero-pillars {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--card); color: var(--text); border-color: var(--border); box-shadow: var(--shadow); }
+
+    /* ==========================================================================
+       5. QUICK-ACTION BAR & DISMISSIBLE TIME-AWARE BANNER
+       ========================================================================== */
+    .quick-bar {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .quick-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .time-banner {
+      max-width: 688px;
+      margin: 12px 16px 0;
+      padding: 8px 10px 8px 14px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    @media (min-width: 720px) { .time-banner { margin: 12px auto 0; } }
+    .time-banner.visible { display: flex; }
+    .time-banner-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .time-banner-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .time-banner-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 1rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       6. STICKY MENU HEADER (Search, Diet Chips, Category Tabs)
+       ========================================================================== */
+    .menu-section { max-width: 720px; margin: 0 auto; }
+    .menu-sticky-header {
+      position: sticky;
+      top: var(--topbar-h);
+      z-index: 35;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .search-box { position: relative; margin-bottom: 8px; }
+    .search-box input {
+      width: 100%;
+      height: 44px;
+      padding: 0 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.9rem;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: flex; }
+
+    .diet-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 8px;
+    }
+    .diet-chips::-webkit-scrollbar { display: none; }
+    .diet-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .diet-chip.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .dot-veg { width: 8px; height: 8px; border-radius: 50%; background: var(--veg-green); display: inline-block; flex-shrink: 0; }
+    .dot-egg { width: 8px; height: 8px; border-radius: 50%; background: var(--egg-amber); display: inline-block; flex-shrink: 0; }
+    .dot-nonveg { width: 8px; height: 8px; border-radius: 50%; background: var(--nonveg-red); display: inline-block; flex-shrink: 0; }
+
+    .category-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    /* ==========================================================================
+       7. MENU ITEMS, FIXED RIGHT ACTION BOX & VARIANT PILLS
+       ========================================================================== */
+    .menu-container { padding: 14px 16px; }
+    .category-group {
+      margin-bottom: 26px;
+      scroll-margin-top: calc(var(--topbar-h) + var(--sticky-menu-h) + 12px);
+    }
+    .category-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .category-count { font-family: var(--font-sans); font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .menu-grid { display: grid; gap: 10px; }
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-info { min-width: 0; flex: 1; }
+    .title-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .item-name { font-weight: 700; font-size: 0.96rem; line-height: 1.3; }
+    .diet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-veg { background: rgba(22, 128, 61, 0.14); color: var(--veg-green); }
+    .badge-egg { background: rgba(180, 83, 9, 0.14); color: var(--egg-amber); }
+    .badge-nonveg { background: rgba(185, 28, 28, 0.14); color: var(--nonveg-red); }
+    .badge-unknown { background: rgba(120, 113, 108, 0.16); color: var(--unknown-grey); }
+    .popular-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .item-price-line {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+    .item-desc { font-size: 0.82rem; color: var(--text-2); margin-top: 4px; }
+
+    /* Fixed 130px right action box for both single items and variant pills */
+    .action-slot {
+      width: 130px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 44px;
+    }
+    .add-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .add-btn:active { transform: scale(0.95); }
+
+    /* Lighter Stepper: transparent outlined "-", filled "+", no outer wrapper border/bg */
+    .menu-stepper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      width: 130px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .step-btn.step-dec {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .step-btn.step-inc {
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #ffffff;
+    }
+    .step-btn:active { transform: scale(0.94); }
+    .step-qty {
+      min-width: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* Variant pills: two-line left side + fixed 130px right slot + min-height 64px */
+    .variants-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .variant-pill {
+      flex: 1 1 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 64px;
+      padding: 6px 8px 6px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .variant-pill.has-qty {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .variant-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+    .variant-line-1 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .v-price { color: var(--accent); font-weight: 700; font-size: 0.86rem; line-height: 1.25; white-space: nowrap; }
+    .v-add-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v-add-btn:active { transform: scale(0.94); }
+
+    .empty-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .empty-card p { font-size: 0.9rem; color: var(--text-2); margin-bottom: 12px; }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); display: none; }
+
+    /* ==========================================================================
+       8. GALLERY, BOOKING, VISIT & SOCIAL PROOF
+       ========================================================================== */
+    .section-block { max-width: 720px; margin: 0 auto; padding: 20px 16px; }
+    .section-heading { font-family: var(--font-serif); font-size: 1.42rem; margin-bottom: 4px; }
+    .section-sub { font-size: 0.86rem; color: var(--text-2); margin-bottom: 14px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery-tile {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      color: #f7efe6;
+      background: linear-gradient(145deg, #4b3222 0%, #241914 100%);
+    }
+    .gallery-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(16, 12, 9, 0.82) 100%);
+      pointer-events: none;
+    }
+    .gallery-caption {
+      position: relative;
+      z-index: 1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; gap: 10px; }
+    @media (min-width: 520px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-2); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-size: 0.9rem;
+    }
+    .form-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    .form-error { font-size: 0.8rem; color: var(--closed-text); font-weight: 600; margin-top: 6px; display: none; }
+
+    .visit-list { display: grid; gap: 14px; margin: 14px 0 18px; }
+    .visit-row { display: flex; align-items: flex-start; gap: 12px; }
+    .visit-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .visit-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .visit-value { font-size: 0.92rem; font-weight: 600; }
+    .action-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+    /* ==========================================================================
+       9. FLOATING CART BAR & ORDER SHEET DRAWER
+       ========================================================================== */
+    .cart-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 50;
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 54px;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+      transform: translateY(150%);
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .cart-bar.visible { transform: translateY(0); }
+    .cart-bar-left { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .cart-pill { background: rgba(0, 0, 0, 0.25); padding: 3px 10px; border-radius: 999px; font-size: 0.84rem; }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .order-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      max-width: 680px;
+      margin: 0 auto;
+      max-height: 90vh;
+      background: var(--card);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.28s ease;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .order-sheet.open { transform: translateY(0); }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 999px; background: var(--border); margin: 10px auto 4px; }
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheet-header h2 { font-family: var(--font-serif); font-size: 1.2rem; }
+    .sheet-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .sheet-body { padding: 12px 16px; overflow-y: auto; flex: 1; }
+    .closed-order-notice {
+      display: none;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: var(--closed-bg);
+      color: var(--closed-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .closed-order-notice.visible { display: block; }
+    .cart-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .cart-item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .cart-item-title { font-weight: 700; font-size: 0.92rem; }
+    .cart-item-sub { font-size: 0.8rem; color: var(--muted); }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn[data-action="inc"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .qty-val { min-width: 20px; text-align: center; font-weight: 700; font-size: 0.88rem; }
+    .item-note-input {
+      width: 100%;
+      height: 36px;
+      margin-top: 8px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: var(--bg);
+      font-size: 0.8rem;
+    }
+    .order-type-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 14px 0 10px; }
+    .type-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .type-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sheet-footer { padding: 12px 16px 14px; border-top: 1px solid var(--border); background: var(--card); }
+    .sheet-total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+    .btn-wa { width: 100%; background: #1f8f4e; color: #ffffff; }
+    .btn-wa:hover { background: #197841; }
+
+    footer { text-align: center; padding: 20px 16px 32px; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP BAR -->
+  <header id="topbar" class="topbar">
+    <a href="#" class="brand-mini" aria-label="Alchemy and Brews home">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span id="brandTitle">Alchemy &amp; Brews</span>
+    </a>
+    <div class="topbar-controls">
+      <button id="langToggle" class="pill-toggle" type="button" aria-label="Switch language between English and Nepali">
+        EN | नेपाली
+      </button>
+      <button id="themeToggle" class="pill-toggle" type="button" aria-label="Toggle AM daylight and PM evening theme">
+        <span id="themeIcon" aria-hidden="true">☕</span>
+        <span id="themeLabel">AM</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="heroSection" class="hero" aria-labelledby="heroTitle">
+    <div id="heroMedia"></div>
+    <div class="hero-inner">
+      <div class="status-row">
+        <span id="openBadge" class="status-badge is-open" role="status" aria-live="polite">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span id="openText">Open Now</span>
+        </span>
+        <span id="hoursPill" class="hours-pill">Daily 7:00 AM – 11:00 PM</span>
+      </div>
+      <h1 id="heroTitle">Alchemy &amp; Brews</h1>
+      <p id="heroTagline" class="hero-tagline">Brewing Magic, Serving Community.</p>
+      <span class="hero-pillars">Coffee &bull; Cocktails &bull; Food</span>
+      <div class="hero-actions">
+        <a href="#menu" id="heroViewMenu" class="btn btn-primary">View Menu</a>
+        <a href="tel:9810597709" id="heroCallUs" class="btn btn-secondary">Call Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. QUICK-ACTION BAR & TIME-AWARE BANNER -->
+  <nav class="quick-bar" aria-label="Quick contact actions">
+    <a id="qaCall" href="tel:9810597709" class="quick-link">📞 <span data-i18n="call">Call</span></a>
+    <a id="qaWa" href="https://wa.me/977YOURNUMBER" target="_blank" rel="noopener noreferrer" class="quick-link">💬 <span>WhatsApp</span></a>
+    <a id="qaDir" href="#" target="_blank" rel="noopener noreferrer" class="quick-link">📍 <span data-i18n="directions">Directions</span></a>
+  </nav>
+
+  <div id="timeBanner" class="time-banner" role="region" aria-live="polite">
+    <span id="timeBannerText"></span>
+    <div class="time-banner-actions">
+      <button id="timeBannerBtn" class="time-banner-btn" type="button"></button>
+      <button id="timeBannerDismiss" class="time-banner-close" type="button" aria-label="Dismiss banner">&times;</button>
+    </div>
+  </div>
+
+  <!-- 4. MENU SECTION -->
+  <main id="menu" class="menu-section" aria-label="Menu">
+    <div id="menuStickyHeader" class="menu-sticky-header">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="menuSearch" type="search" placeholder="Search momo, breakfast, chilly..." aria-label="Search menu items" />
+        <button id="clearSearch" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div id="dietChips" class="diet-chips" role="group" aria-label="Filter by diet">
+        <button type="button" class="diet-chip active" data-diet="all" data-i18n="dietAll" aria-label="All diets">All</button>
+        <button type="button" class="diet-chip" data-diet="veg">
+          <span class="dot-veg" aria-hidden="true"></span>
+          <span data-i18n="dietVeg">Veg</span>
+        </button>
+        <button type="button" class="diet-chip" data-diet="egg">
+          <span class="dot-egg" aria-hidden="true"></span>
+          <span data-i18n="dietEgg">Egg</span>
+        </button>
+        <button type="button" class="diet-chip" data-diet="nonveg">
+          <span class="dot-nonveg" aria-hidden="true"></span>
+          <span data-i18n="dietNonveg">Non-veg</span>
+        </button>
+      </div>
+
+      <nav id="categoryTabs" class="category-tabs" aria-label="Menu categories"></nav>
+    </div>
+
+    <div id="menuContainer" class="menu-container"></div>
+    <div id="emptyState" class="empty-state">
+      <p data-i18n="noResults">No dishes matched your filter. Try another search.</p>
+    </div>
+  </main>
+
+  <!-- 5. GALLERY SECTION -->
+  <section id="gallery" class="section-block" aria-labelledby="galleryTitle">
+    <h2 id="galleryTitle" class="section-heading" data-i18n="galleryHeading">Inside Alchemy &amp; Brews</h2>
+    <p id="gallerySub" class="section-sub" data-i18n="gallerySub">Warm wood ceiling, speckled ceramic cups, and AM-to-PM hospitality in Butwal.</p>
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </section>
+
+  <!-- 6. TABLE RESERVATION SECTION -->
+  <section id="book" class="section-block" aria-labelledby="bookTitle">
+    <div class="card-box">
+      <h2 id="bookTitle" class="section-heading" data-i18n="bookHeading">Book a Table</h2>
+      <p class="section-sub" data-i18n="bookSub">Reserve a spot for coffee, meals, or evening gatherings.</p>
+
+      <form id="bookingForm" class="form-grid" novalidate>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="bookName" data-i18n="yourName">Your Name</label>
+            <input id="bookName" type="text" required placeholder="e.g. Sita Sharma" />
+          </div>
+          <div class="field">
+            <label for="bookGuests" data-i18n="guests">Number of Guests</label>
+            <select id="bookGuests">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="8+">8+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="bookDate" data-i18n="date">Date</label>
+            <input id="bookDate" type="date" required />
+          </div>
+          <div class="field">
+            <label for="bookTime" data-i18n="time">Time (7:00 AM – 10:30 PM)</label>
+            <input id="bookTime" type="time" min="07:00" max="22:30" value="18:30" required />
+          </div>
+        </div>
+        <p id="bookError" class="form-error" role="alert"></p>
+        <button type="submit" class="btn btn-wa" data-i18n="sendBookingWa">Send Request on WhatsApp</button>
+      </form>
+      <p class="form-note" data-i18n="bookDisclaimer">Note: Sending opens WhatsApp with your reservation request. Our team will reply to confirm your table.</p>
+    </div>
+  </section>
+
+  <!-- 7. VISIT, GOOGLE REVIEW & SHARE SECTION -->
+  <section id="visit" class="section-block" aria-labelledby="visitTitle">
+    <div class="card-box">
+      <h2 id="visitTitle" class="section-heading" data-i18n="visitHeading">Visit Us</h2>
+      <p class="section-sub" data-i18n="visitSub">Belbas, Mahendra Highway, Butwal</p>
+
+      <div class="visit-list">
+        <div class="visit-row">
+          <div class="visit-icon" aria-hidden="true">📍</div>
+          <div>
+            <div class="visit-label" data-i18n="addressLabel">Address</div>
+            <div id="visitAddress" class="visit-value">Belbas, Mahendra Highway, Butwal, Lumbini Province 32907, Nepal</div>
+          </div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-icon" aria-hidden="true">🕒</div>
+          <div>
+            <div class="visit-label" data-i18n="hoursLabel">Opening Hours</div>
+            <div id="visitHours" class="visit-value">Daily: 7:00 AM – 11:00 PM</div>
+          </div>
+        </div>
+        <div class="visit-row">
+          <div class="visit-icon" aria-hidden="true">📞</div>
+          <div>
+            <div class="visit-label" data-i18n="phoneLabel">Phone &amp; WhatsApp</div>
+            <div id="visitPhone" class="visit-value">981-0597709</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-grid-2">
+        <a id="visitDirBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="getDirections">Get Directions</a>
+        <a id="visitCallBtn" href="tel:9810597709" class="btn btn-secondary" data-i18n="tapToCall">Tap to Call</a>
+      </div>
+
+      <div class="action-grid-2">
+        <a id="googleReviewBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Find us on Google Maps</a>
+        <button id="shareBtn" type="button" class="btn btn-secondary" data-i18n="shareSite">Share Café</button>
+      </div>
+
+      <div id="socialLinks" class="social-row" style="display:none;"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p id="footerText" data-i18n="footerNotice">Concept demo by YOUR NAME. Not the official website of Alchemy &amp; Brews.</p>
+  </footer>
+
+  <!-- 8. FLOATING CART BAR -->
+  <div id="cartBar" class="cart-bar" role="button" tabindex="0" aria-label="Open order summary" inert aria-hidden="true">
+    <div class="cart-bar-left">
+      <span id="cartCount" class="cart-pill">0</span>
+      <span id="cartTotal">NPR 0</span>
+    </div>
+    <span id="cartBarCta" style="font-weight:700;">View Order &rarr;</span>
+  </div>
+
+  <!-- 9. ORDER SHEET DRAWER -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+  <aside id="orderSheet" class="order-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" inert>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="sheetTitle" data-i18n="yourOrder">Your Order</h2>
+      <button id="closeSheet" class="sheet-close" type="button" aria-label="Close order drawer">&times;</button>
+    </div>
+
+    <div class="sheet-body">
+      <div id="closedOrderNotice" class="closed-order-notice" role="status"></div>
+      <div id="cartItemsList"></div>
+
+      <div class="order-type-tabs" role="radiogroup" aria-label="Order type">
+        <button type="button" class="type-btn active" data-type="Dine-in" data-i18n="dineIn">Dine-in</button>
+        <button type="button" class="type-btn" data-type="Takeaway" data-i18n="takeaway">Takeaway</button>
+        <button type="button" id="deliveryTypeBtn" class="type-btn" data-type="Delivery" data-i18n="delivery">Delivery</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="customerName" data-i18n="yourName">Your Name</label>
+          <input id="customerName" type="text" placeholder="e.g. Aarav" autocomplete="name" />
+        </div>
+
+        <div id="fieldDineIn" class="field">
+          <label for="tableNumber" data-i18n="tableNumber">Table Number</label>
+          <input id="tableNumber" type="text" placeholder="e.g. Table 3" />
+        </div>
+
+        <div id="fieldTakeaway" class="field" style="display:none;">
+          <label for="pickupTime" data-i18n="pickupTime">Pickup Time</label>
+          <input id="pickupTime" type="text" value="ASAP" placeholder="ASAP or e.g. 5:30 PM" />
+        </div>
+
+        <div id="fieldDelivery" class="form-grid" style="display:none;">
+          <div class="field">
+            <label for="deliveryAddress" data-i18n="deliveryAddress">Delivery Address</label>
+            <input id="deliveryAddress" type="text" placeholder="e.g. Belbas Chowk" />
+          </div>
+          <div class="field">
+            <label for="deliveryLandmark" data-i18n="landmark">Nearby Landmark</label>
+            <input id="deliveryLandmark" type="text" placeholder="e.g. Near Petrol Pump" />
+          </div>
+          <p id="deliveryNoteText" class="form-note"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <div class="sheet-total-row">
+        <span data-i18n="total">Total</span>
+        <span id="sheetTotal">NPR 0</span>
+      </div>
+      <button id="sendWhatsApp" class="btn btn-wa" type="button" data-i18n="sendOrderWa">Send on WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    /* ==========================================================================
+       HOW TO EDIT THIS WEBSITE (FOR OWNER / NON-DEVELOPERS)
+       1. Edit CONFIG below to change phone, WhatsApp, hours, delivery, reviewUrl, or social links.
+       2. Update image paths inside CONFIG.PHOTOS. Missing images automatically hide cleanly.
+       3. In MENU_DATA below, set `popular: true` or edit `diet` ("veg" | "egg" | "nonveg" | "unknown").
+       ========================================================================== */
+    const CONFIG = {
+      name: "Alchemy & Brews",
+      tagline: "Brewing Magic, Serving Community.",
+      phone: "981-0597709",
+      whatsappNumber: "977YOURNUMBER",
+      address: "Belbas, Mahendra Highway, Butwal, Lumbini Province 32907, Nepal",
+      mapsQuery: "Alchemy & Brews, Belbas, Mahendra Highway, Butwal 32907, Nepal",
+      reviewUrl: "",
+      openHour: 7,          // 7:00 AM
+      closeHour: 23,        // 11:00 PM
+      lastBookingHour: 22.5,// 10:30 PM
+      timezone: "Asia/Kathmandu",
+      deliveryEnabled: false,
+      deliveryNote: "Local delivery around Belbas & Butwal.",
+      instagramUrl: "",
+      facebookUrl: "",
+      PHOTOS: {
+        hero: "images/corner.jpg",
+        latte: "images/latte.jpg",
+        ampm_sign: "images/sign.jpg",
+        wooden_corner: "images/corner.jpg",
+        shelf: "images/shelf.jpg"
+      }
+    };
+
+    /* ==========================================================================
+       TRANSLATIONS (EN | नेपाली — UI labels, category tabs, badges, empty cart)
+       ========================================================================== */
+    const I18N = {
+      en: {
+        viewMenu: "View Menu",
+        callUs: "Call Us",
+        call: "Call",
+        directions: "Directions",
+        dietAll: "All",
+        dietVeg: "Veg",
+        dietEgg: "Egg",
+        dietNonveg: "Non-veg",
+        dietUnknown: "Ask staff",
+        popular: "Popular",
+        searchPlaceholder: "Search momo, breakfast, chilly...",
+        noResults: "No dishes matched your filter. Try another search.",
+        emptyCart: "Your order is empty.",
+        galleryHeading: "Inside Alchemy & Brews",
+        gallerySub: "Warm wood ceiling, speckled ceramic cups, and AM-to-PM hospitality in Butwal.",
+        bookHeading: "Book a Table",
+        bookSub: "Reserve a spot for coffee, meals, or evening gatherings.",
+        yourName: "Your Name",
+        guests: "Number of Guests",
+        date: "Date",
+        time: "Time (7:00 AM – 10:30 PM)",
+        sendBookingWa: "Send Request on WhatsApp",
+        bookDisclaimer: "Note: Sending opens WhatsApp with your reservation request. Our team will reply to confirm your table.",
+        visitHeading: "Visit Us",
+        visitSub: "Belbas, Mahendra Highway, Butwal",
+        addressLabel: "Address",
+        hoursLabel: "Opening Hours",
+        hoursValue: "Daily: 7:00 AM – 11:00 PM",
+        phoneLabel: "Phone & WhatsApp",
+        getDirections: "Get Directions",
+        tapToCall: "Tap to Call",
+        googleReview: "Love your visit? Leave a Google review",
+        findOnMaps: "Find us on Google Maps",
+        shareSite: "Share Café",
+        copied: "Link copied!",
+        viewOrder: "View Order →",
+        yourOrder: "Your Order",
+        dineIn: "Dine-in",
+        takeaway: "Takeaway",
+        delivery: "Delivery",
+        tableNumber: "Table Number",
+        pickupTime: "Pickup Time",
+        deliveryAddress: "Delivery Address",
+        landmark: "Nearby Landmark",
+        total: "Total",
+        sendOrderWa: "Send on WhatsApp",
+        sendOrderClosed: "Send order for when we open",
+        closedOrderNotice: "We are closed right now. You can still send your order; our team will see it when we open at 7:00 AM.",
+        specialNotePlaceholder: "Special request (e.g. less spicy)",
+        openNow: "Open Now",
+        closedNow: "Closed • Opens 7:00 AM",
+        closesIn: "Closes in {m} min",
+        morningBanner: "Good morning! Breakfast is served",
+        morningCta: "Breakfast",
+        eveningBanner: "Good evening! Try our wok, wings and local specials.",
+        eveningCta: "Snacks",
+        drinksEmpty: "Our coffee and cocktail menu is available at the café. Ask our team!",
+        bookTimeError: "Please choose a time between 7:00 AM and 10:30 PM.",
+        bookPastError: "For today, please choose a time at least 30 minutes from now.",
+        bookDateError: "Please choose today or a future date.",
+        bookNameError: "Please enter your name.",
+        footerNotice: "Concept demo by YOUR NAME. Not the official website of Alchemy & Brews."
+      },
+      ne: {
+        viewMenu: "मेनु हेर्नुहोस्",
+        callUs: "फोन गर्नुहोस्",
+        call: "फोन",
+        directions: "बाटो हेर्नुहोस्",
+        dietAll: "सबै",
+        dietVeg: "शाकाहारी",
+        dietEgg: "अण्डा",
+        dietNonveg: "मांसाहारी",
+        dietUnknown: "स्टाफलाई सोध्नुहोस्",
+        popular: "लोकप्रिय",
+        searchPlaceholder: "म:म, ब्रेकफास्ट, चिल्ली खोज्नुहोस्...",
+        noResults: "कुनै परिकार भेटिएन। अर्को शब्द खोज्नुहोस्।",
+        emptyCart: "तपाईंको अर्डर खाली छ।",
+        galleryHeading: "अल्केमी एण्ड ब्रुज भित्र",
+        gallerySub: "बुटवलमा न्यानो काठको वातावरण र बिहानदेखि बेलुकासम्मको आतिथ्य।",
+        bookHeading: "टेबल बुक गर्नुहोस्",
+        bookSub: "कफी, खाना वा साँझको भेटघाटका लागि टेबल अनुरोध पठाउनुहोस्।",
+        yourName: "तपाईंको नाम",
+        guests: "पाहुना संख्या",
+        date: "मिति",
+        time: "समय (बिहान ७:०० – राति १०:३०)",
+        sendBookingWa: "WhatsApp मा अनुरोध पठाउनुहोस्",
+        bookDisclaimer: "नोट: यो केवल बुकिङ अनुरोध हो। हाम्रो टोलीले WhatsApp मा जवाफ दिएर टेबल पक्का गर्नेछ।",
+        visitHeading: "हामीलाई भेट्नुहोस्",
+        visitSub: "बेलबास, महेन्द्र राजमार्ग, बुटवल",
+        addressLabel: "ठेगाना",
+        hoursLabel: "खुल्ने समय",
+        hoursValue: "दैनिक: बिहान ७:०० – राति ११:००",
+        phoneLabel: "फोन र WhatsApp",
+        getDirections: "नक्सामा बाटो हेर्नुहोस्",
+        tapToCall: "फोन गर्नुहोस्",
+        googleReview: "भेट मन पर्‍यो? Google मा समीक्षा दिनुहोस्",
+        findOnMaps: "Google Maps मा हामीलाई भेट्नुहोस्",
+        shareSite: "सेयर गर्नुहोस्",
+        copied: "लिङ्क कपी भयो!",
+        viewOrder: "अर्डर हेर्नुहोस् →",
+        yourOrder: "तपाईंको अर्डर",
+        dineIn: "यहीँ खाने (Dine-in)",
+        takeaway: "प्याक गर्ने (Takeaway)",
+        delivery: "डेलिभरी",
+        tableNumber: "टेबल नम्बर",
+        pickupTime: "लैजाने समय",
+        deliveryAddress: "डेलिभरी ठेगाना",
+        landmark: "नजिकको चिनारी",
+        total: "जम्मा",
+        sendOrderWa: "WhatsApp मा अर्डर पठाउनुहोस्",
+        sendOrderClosed: "बिहान खुल्दाको लागि अर्डर पठाउनुहोस्",
+        closedOrderNotice: "अहिले क्याफे बन्द छ। तपाईं अझै अर्डर पठाउन सक्नुहुन्छ; बिहान ७:०० बजे खुलेपछि हाम्रो टोलीले हेर्नेछ।",
+        specialNotePlaceholder: "विशेष अनुरोध (जस्तै: कम पिरो)",
+        openNow: "अहिले खुला छ",
+        closedNow: "बन्द छ • बिहान ७:०० मा खुल्छ",
+        closesIn: "{m} मिनेटमा बन्द हुन्छ",
+        morningBanner: "शुभ प्रभात! ब्रेकफास्ट उपलब्ध छ",
+        morningCta: "ब्रेकफास्ट",
+        eveningBanner: "शुभ सन्ध्या! हाम्रो वोक, विङ्स र लोकल परिकार चाख्नुहोस्।",
+        eveningCta: "स्न्याक्स",
+        drinksEmpty: "हाम्रो कफी र ककटेल मेनु क्याफेमै उपलब्ध छ। हाम्रो टोलीलाई सोध्नुहोस्!",
+        bookTimeError: "कृपया बिहान ७:०० देखि राति १०:३० भित्रको समय छान्नुहोस्।",
+        bookPastError: "आजको लागि कृपया अहिलेको समयभन्दा कम्तीमा ३० मिनेट पछिको समय छान्नुहोस्।",
+        bookDateError: "कृपया आज वा आगामी मिति छान्नुहोस्।",
+        bookNameError: "कृपया आफ्नो नाम लेख्नुहोस्।",
+        footerNotice: "YOUR NAME को कन्सेप्ट डेमो। यो Alchemy & Brews को आधिकारिक वेबसाइट होइन।"
+      }
+    };
+
+    const CATEGORY_NE = {
+      "Breakfast": "ब्रेकफास्ट",
+      "Sandwich / Burger": "स्यान्डविच / बर्गर",
+      "Fried Rice": "फ्राइड राइस",
+      "Noodles / Momo": "चाउमिन / म:म",
+      "Around the World": "अराउन्ड द वर्ल्ड",
+      "Wok": "वोक",
+      "Hot Bowl": "हट बाउल",
+      "Snacks": "स्न्याक्स",
+      "Local": "लोकल विशेष",
+      "Coffee & Cocktails": "कफी र ककटेल"
+    };
+
+    /* ==========================================================================
+       MENU DATA (Exact items & NPR prices; dish names remain in English)
+       ========================================================================== */
+    const MENU_DATA = [
+      {
+        category: "Breakfast",
+        items: [
+          {
+            id: "bf-jumbo",
+            name: "Alchemy Jumbo Set",
+            desc: "Sausage, bacon, mushroom, tomato, sautéed potato, toast, choice of egg, mixed fruits & orange juice.",
+            price: 450,
+            diet: "nonveg",
+            popular: false
+          },
+          {
+            id: "bf-veg",
+            name: "Veg Breakfast Set",
+            desc: "Sautéed potato & capsicum, grilled tomato, mushroom, butter jam toast, mixed fruits & orange juice.",
+            price: 345,
+            diet: "veg",
+            popular: false
+          },
+          { id: "bf-toast", name: "Butter Jam Toast (2 pcs)", price: 40, diet: "veg", popular: false },
+          { id: "bf-masala-omelet", name: "Masala Omelet", price: 75, diet: "egg", popular: false },
+          { id: "bf-cheese-omelet", name: "Cheese Omelet", price: 120, diet: "egg", popular: false },
+          { id: "bf-sunny-egg", name: "Sunny Side Up Egg", price: 90, diet: "egg", popular: false }
+        ]
+      },
+      {
+        category: "Sandwich / Burger",
+        items: [
+          {
+            id: "sb-sandwich",
+            name: "Sandwich",
+            diet: "nonveg",
+            variants: [
+              { label: "Veg", price: 225, diet: "veg" },
+              { label: "Chicken", price: 235, diet: "nonveg" }
+            ]
+          },
+          { id: "sb-burger", name: "Grilled Chicken Burger", price: 225, diet: "nonveg" }
+        ]
+      },
+      {
+        category: "Fried Rice",
+        items: [
+          {
+            id: "fr-rice",
+            name: "Fried Rice",
+            diet: "nonveg",
+            variants: [
+              { label: "Veg", price: 240, diet: "veg" },
+              { label: "Kimchi", price: 260, diet: "unknown" },
+              { label: "Chicken", price: 270, diet: "nonveg" },
+              { label: "Mix", price: 310, diet: "unknown" }
+            ]
+          }
+        ]
+      },
+      {
+        category: "Noodles / Momo",
+        items: [
+          {
+            id: "nm-chawmein",
+            name: "Chawmein",
+            diet: "nonveg",
+            variants: [
+              { label: "Veg", price: 180, diet: "veg" },
+              { label: "Buff", price: 200, diet: "nonveg" },
+              { label: "Chicken", price: 215, diet: "nonveg" }
+            ]
+          },
+          {
+            id: "nm-veg-momo",
+            name: "Veg Momo",
+            diet: "veg",
+            variants: [
+              { label: "Steam", price: 135, diet: "veg" },
+              { label: "Kothey", price: 160, diet: "veg" },
+              { label: "Chilly", price: 195, diet: "veg" }
+            ]
+          },
+          {
+            id: "nm-chicken-momo",
+            name: "Chicken Momo",
+            diet: "nonveg",
+            variants: [
+              { label: "Steam", price: 150, diet: "nonveg" },
+              { label: "Kothey", price: 180, diet: "nonveg" },
+              { label: "Chilly", price: 230, diet: "nonveg" }
+            ]
+          },
+          {
+            id: "nm-buff-momo",
+            name: "Buff Momo",
+            diet: "nonveg",
+            variants: [
+              { label: "Steam", price: 150, diet: "nonveg" },
+              { label: "Kothey", price: 180, diet: "nonveg" },
+              { label: "Chilly", price: 230, diet: "nonveg" }
+            ]
+          }
+        ]
+      },
+      {
+        category: "Around the World",
+        items: [
+          { id: "aw-spaghetti", name: "Spaghetti Aglio e Olio", price: 330, diet: "unknown" }
+        ]
+      },
+      {
+        category: "Wok",
+        items: [
+          { id: "wk-chicken-chilly", name: "Chicken Chilly", price: 290, diet: "nonveg" },
+          { id: "wk-mushroom-chilly", name: "Mushroom Chilly", price: 270, diet: "veg" },
+          { id: "wk-pork-belly", name: "Pork Belly", price: 370, diet: "nonveg" },
+          { id: "wk-pork-deep-fry", name: "Pork Deep Fry", price: 340, diet: "nonveg" }
+        ]
+      },
+      {
+        category: "Hot Bowl",
+        items: [
+          { id: "hb-jhol-momo", name: "Jhol Momo", price: 190, diet: "unknown" },
+          { id: "hb-ramyun", name: "Spicy Ramyun", price: 280, diet: "unknown" },
+          {
+            id: "hb-thukpa",
+            name: "Thukpa",
+            diet: "nonveg",
+            variants: [
+              { label: "Veg", price: 210, diet: "veg" },
+              { label: "Chicken", price: 230, diet: "nonveg" },
+              { label: "Buff", price: 250, diet: "nonveg" }
+            ]
+          }
+        ]
+      },
+      {
+        category: "Snacks",
+        items: [
+          { id: "sn-fries", name: "French Fries", price: 105, diet: "veg" },
+          { id: "sn-wings", name: "Hot Wings", price: 320, diet: "nonveg" },
+          {
+            id: "sn-waiwai",
+            name: "Wai Wai Sadheko",
+            diet: "unknown",
+            variants: [
+              { label: "Classic", price: 80, diet: "unknown" },
+              { label: "With Buff", price: 115, diet: "nonveg" },
+              { label: "With Chicken", price: 150, diet: "nonveg" }
+            ]
+          },
+          { id: "sn-peanut", name: "Peanut Sadheko", price: 135, diet: "veg" },
+          { id: "sn-corn-sp", name: "Sweet Corn with Salt & Pepper", price: 260, diet: "veg" },
+          {
+            id: "sn-corn",
+            name: "Sweet Corn",
+            diet: "veg",
+            variants: [
+              { label: "Boil", price: 220, diet: "veg" },
+              { label: "Fry", price: 235, diet: "veg" }
+            ]
+          },
+          { id: "sn-crispy-chicken", name: "Crispy Chicken", price: 210, diet: "nonveg" },
+          { id: "sn-chicken-stir-fry", name: "Chicken Stir Fry", price: 330, diet: "nonveg" }
+        ]
+      },
+      {
+        category: "Local",
+        items: [
+          { id: "lc-buff-choila", name: "Buff Choila", price: 260, diet: "nonveg" },
+          { id: "lc-buff-sukuti", name: "Buff Sukuti", price: 320, diet: "nonveg" },
+          { id: "lc-timur-chicken", name: "Timur Chicken", price: 340, diet: "nonveg" }
+        ]
+      },
+      {
+        category: "Coffee & Cocktails",
+        items: []
+      }
+    ];
+
+    /* ==========================================================================
+       IN-MEMORY STATE (No localStorage used)
+       ========================================================================== */
+    const state = {
+      cart: new Map(), // key -> { key, name, price, qty, note }
+      searchQuery: "",
+      dietFilter: "all", // "all" | "veg" | "egg" | "nonveg"
+      activeCategory: MENU_DATA[0].category,
+      orderType: "Dine-in",
+      isDark: false,
+      isOpen: true,
+      bannerDismissed: false,
+      lang: "en"
+    };
+
+    const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    const catLabel = (cat) => (state.lang === "ne" && CATEGORY_NE[cat]) ? CATEGORY_NE[cat] : cat;
+    const slugify = (s) => "cat-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+    function renderDietBadge(diet) {
+      if (diet === "veg") {
+        return `<span class="diet-badge badge-veg"><span class="dot-veg" aria-hidden="true"></span>${t("dietVeg")}</span>`;
+      }
+      if (diet === "egg") {
+        return `<span class="diet-badge badge-egg"><span class="dot-egg" aria-hidden="true"></span>${t("dietEgg")}</span>`;
+      }
+      if (diet === "nonveg") {
+        return `<span class="diet-badge badge-nonveg"><span class="dot-nonveg" aria-hidden="true"></span>${t("dietNonveg")}</span>`;
+      }
+      return `<span class="diet-badge badge-unknown">${t("dietUnknown")}</span>`;
+    }
+
+    /* ==========================================================================
+       RESIZE OBSERVER FOR STICKY HEADER OFFSETS
+       ========================================================================== */
+    const topbarEl = document.getElementById("topbar");
+    const stickyMenuEl = document.getElementById("menuStickyHeader");
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => {
+        document.documentElement.style.setProperty("--topbar-h", topbarEl.offsetHeight + "px");
+        document.documentElement.style.setProperty("--sticky-menu-h", stickyMenuEl.offsetHeight + "px");
+      });
+      ro.observe(topbarEl);
+      ro.observe(stickyMenuEl);
+    }
+
+    /* ==========================================================================
+       NEPAL TIME (Asia/Kathmandu), LIVE STATUS, CLOSED ORDERING & TIME BANNER
+       ========================================================================== */
+    function getNepalNow() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: CONFIG.timezone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit"
+      }).formatToParts(new Date());
+      const get = (type) => parts.find(p => p.type === type).value;
+      const dateStr = `${get("year")}-${get("month")}-${get("day")}`;
+      const hour = Number(get("hour")) % 24;
+      const minute = Number(get("minute"));
+      return { dateStr, hour, minute, totalMins: hour * 60 + minute };
+    }
+
+    function applyTheme(dark) {
+      state.isDark = dark;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.getElementById("themeIcon").textContent = dark ? "🍸" : "☕";
+      document.getElementById("themeLabel").textContent = dark ? "PM" : "AM";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#140f0c" : "#fbf7f2");
+    }
+
+    function syncClosedOrderUI() {
+      const noticeEl = document.getElementById("closedOrderNotice");
+      const sendBtn = document.getElementById("sendWhatsApp");
+      if (!state.isOpen) {
+        noticeEl.textContent = t("closedOrderNotice");
+        noticeEl.classList.add("visible");
+        sendBtn.textContent = t("sendOrderClosed");
+      } else {
+        noticeEl.classList.remove("visible");
+        sendBtn.textContent = t("sendOrderWa");
+      }
+    }
+
+    function updateTimeExperience() {
+      const { hour, totalMins } = getNepalNow();
+      const openMins = CONFIG.openHour * 60;
+      const closeMins = CONFIG.closeHour * 60;
+      const isOpen = totalMins >= openMins && totalMins < closeMins;
+      const minsLeft = closeMins - totalMins;
+      state.isOpen = isOpen;
+
+      const badge = document.getElementById("openBadge");
+      const openText = document.getElementById("openText");
+      badge.classList.toggle("is-open", isOpen);
+      badge.classList.toggle("is-closed", !isOpen);
+
+      if (isOpen && minsLeft <= 60) {
+        openText.textContent = t("closesIn").replace("{m}", minsLeft);
+      } else {
+        openText.textContent = isOpen ? t("openNow") : t("closedNow");
+      }
+
+      syncClosedOrderUI();
+
+      const banner = document.getElementById("timeBanner");
+      const bannerText = document.getElementById("timeBannerText");
+      const bannerBtn = document.getElementById("timeBannerBtn");
+      if (state.bannerDismissed) {
+        banner.classList.remove("visible");
+        return;
+      }
+      if (hour >= 7 && hour < 11) {
+        bannerText.textContent = t("morningBanner");
+        bannerBtn.textContent = t("morningCta");
+        bannerBtn.onclick = () => jumpToCategory("Breakfast");
+        banner.classList.add("visible");
+      } else if (hour >= 18 && hour < CONFIG.closeHour) {
+        bannerText.textContent = t("eveningBanner");
+        bannerBtn.textContent = t("eveningCta");
+        bannerBtn.onclick = () => jumpToCategory("Snacks");
+        banner.classList.add("visible");
+      } else {
+        banner.classList.remove("visible");
+      }
+    }
+
+    function initTimeAndTheme() {
+      const { hour } = getNepalNow();
+      applyTheme(hour >= 18 || hour < 6);
+      updateTimeExperience();
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => applyTheme(!state.isDark));
+    document.getElementById("timeBannerDismiss").addEventListener("click", () => {
+      state.bannerDismissed = true;
+      document.getElementById("timeBanner").classList.remove("visible");
+    });
+
+    /* ==========================================================================
+       LANGUAGE TOGGLE (EN | नेपाली)
+       ========================================================================== */
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.getElementById("heroViewMenu").textContent = t("viewMenu");
+      document.getElementById("heroCallUs").textContent = t("callUs");
+      document.getElementById("hoursPill").textContent = t("hoursValue");
+      document.getElementById("visitHours").textContent = t("hoursValue");
+      document.getElementById("menuSearch").placeholder = t("searchPlaceholder");
+      document.getElementById("cartBarCta").textContent = t("viewOrder");
+
+      const reviewBtn = document.getElementById("googleReviewBtn");
+      reviewBtn.textContent = CONFIG.reviewUrl ? t("googleReview") : t("findOnMaps");
+
+      document.querySelectorAll("#categoryTabs .tab-btn").forEach(btn => {
+        btn.textContent = catLabel(btn.dataset.cat);
+      });
+
+      updateTimeExperience();
+      renderMenu();
+      if (isSheetOpen()) renderSheetItems();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "ne" : "en";
+      applyLanguage();
+    });
+
+    /* ==========================================================================
+       CONFIG HYDRATION (Hero Photo, 4-Tile Gallery, Review Link, Booking Date)
+       ========================================================================== */
+    function checkGalleryVisibility() {
+      const gallerySec = document.getElementById("gallery");
+      const tiles = Array.from(document.querySelectorAll("#galleryGrid .gallery-tile"));
+      const anyVisible = tiles.some(tile => tile.style.display !== "none");
+      gallerySec.style.display = anyVisible ? "" : "none";
+    }
+
+    function initConfig() {
+      const cleanPhone = CONFIG.phone.replace(/[^0-9+]/g, "");
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}`;
+      const waBase = `https://wa.me/${CONFIG.whatsappNumber}`;
+
+      document.getElementById("brandTitle").textContent = CONFIG.name;
+      document.getElementById("heroTitle").textContent = CONFIG.name;
+      document.getElementById("heroTagline").textContent = CONFIG.tagline;
+      document.getElementById("visitAddress").textContent = CONFIG.address;
+      document.getElementById("visitPhone").textContent = CONFIG.phone;
+
+      ["heroCallUs", "qaCall", "visitCallBtn"].forEach(id => {
+        document.getElementById(id).href = `tel:${cleanPhone}`;
+      });
+      document.getElementById("qaWa").href = waBase;
+      ["qaDir", "visitDirBtn"].forEach(id => {
+        document.getElementById(id).href = mapsUrl;
+      });
+
+      const reviewBtn = document.getElementById("googleReviewBtn");
+      if (CONFIG.reviewUrl) {
+        reviewBtn.href = CONFIG.reviewUrl;
+        reviewBtn.textContent = t("googleReview");
+      } else {
+        reviewBtn.href = mapsUrl;
+        reviewBtn.textContent = t("findOnMaps");
+      }
+
+      if (CONFIG.PHOTOS.hero) {
+        const heroEl = document.getElementById("heroSection");
+        heroEl.classList.add("has-photo");
+        document.getElementById("heroMedia").innerHTML = `
+          <img src="${CONFIG.PHOTOS.hero}" alt="${CONFIG.name}" class="hero-bg-img"
+            onerror="this.parentElement.innerHTML='';document.getElementById('heroSection').classList.remove('has-photo');" />
+          <div class="hero-overlay" aria-hidden="true"></div>
+        `;
+      }
+
+      const gallerySpecs = [
+        { url: CONFIG.PHOTOS.latte, label: "Latte art in our blue speckled cups" },
+        { url: CONFIG.PHOTOS.ampm_sign, label: "AM for coffee, PM for cocktails" },
+        { url: CONFIG.PHOTOS.wooden_corner, label: "Wooden ceiling, pendant lamp and framed art" },
+        { url: CONFIG.PHOTOS.shelf, label: "Our brewing shelf: moka pot, French press and mugs" }
+      ];
+      document.getElementById("galleryGrid").innerHTML = gallerySpecs.map(item => `
+        <div class="gallery-tile" ${item.url ? "" : 'style="display:none;"'}>
+          ${item.url ? `<img src="${item.url}" alt="${item.label}" loading="lazy" onerror="this.closest('.gallery-tile').style.display='none';checkGalleryVisibility();" />` : ""}
+          <span class="gallery-caption">${item.label}</span>
+        </div>
+      `).join("");
+      checkGalleryVisibility();
+
+      const deliveryBtn = document.getElementById("deliveryTypeBtn");
+      if (!CONFIG.deliveryEnabled) {
+        deliveryBtn.style.display = "none";
+      } else {
+        document.getElementById("deliveryNoteText").textContent = CONFIG.deliveryNote;
+      }
+
+      const socials = [];
+      if (CONFIG.instagramUrl) socials.push(`<a href="${CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Instagram</a>`);
+      if (CONFIG.facebookUrl) socials.push(`<a href="${CONFIG.facebookUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Facebook</a>`);
+      if (socials.length) {
+        const socialEl = document.getElementById("socialLinks");
+        socialEl.style.display = "flex";
+        socialEl.innerHTML = socials.join("");
+      }
+
+      const { dateStr } = getNepalNow();
+      const dateInput = document.getElementById("bookDate");
+      dateInput.min = dateStr;
+      dateInput.value = dateStr;
+    }
+
+    /* ==========================================================================
+       CATEGORY TABS & INTERSECTION OBSERVER (PAUSED DURING TAB SCROLL)
+       ========================================================================== */
+    const tabsEl = document.getElementById("categoryTabs");
+    const menuContainerEl = document.getElementById("menuContainer");
+    const emptyStateEl = document.getElementById("emptyState");
+    let categoryObserver = null;
+    let isTabScrolling = false;
+    let tabScrollTimer = null;
+
+    function finishTabScroll() {
+      isTabScrolling = false;
+      if (tabScrollTimer) {
+        clearTimeout(tabScrollTimer);
+        tabScrollTimer = null;
+      }
+      window.removeEventListener("scrollend", finishTabScroll);
+    }
+
+    function beginTabScrollLock() {
+      finishTabScroll();
+      isTabScrolling = true;
+      window.addEventListener("scrollend", finishTabScroll, { once: true });
+      tabScrollTimer = setTimeout(finishTabScroll, 800);
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = MENU_DATA.map(c => `
+        <button type="button" class="tab-btn ${state.activeCategory === c.category ? "active" : ""}" data-cat="${c.category}">
+          ${catLabel(c.category)}
+        </button>
+      `).join("");
+    }
+
+    function setActiveCategoryTab(catName) {
+      if (state.activeCategory === catName) return;
+      state.activeCategory = catName;
+      let activeBtn = null;
+      tabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        const isMatch = btn.dataset.cat === catName;
+        btn.classList.toggle("active", isMatch);
+        if (isMatch) activeBtn = btn;
+      });
+      if (activeBtn && activeBtn.scrollIntoView) {
+        activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+    }
+
+    function setupCategoryObserver() {
+      if (categoryObserver) categoryObserver.disconnect();
+      if (!("IntersectionObserver" in window)) return;
+
+      const offsetTop = topbarEl.offsetHeight + stickyMenuEl.offsetHeight + 16;
+      categoryObserver = new IntersectionObserver((entries) => {
+        if (isTabScrolling) return;
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          const cat = visible[0].target.dataset.category;
+          if (cat) setActiveCategoryTab(cat);
+        }
+      }, {
+        rootMargin: `-${offsetTop}px 0px -60% 0px`,
+        threshold: 0
+      });
+
+      menuContainerEl.querySelectorAll(".category-group").forEach(sec => categoryObserver.observe(sec));
+    }
+
+    function jumpToCategory(catName) {
+      setActiveCategoryTab(catName);
+      const target = document.getElementById(slugify(catName));
+      if (target) {
+        beginTabScrollLock();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    /* ==========================================================================
+       MENU RENDERING & IN-PLACE QUANTITY STEPPER UPDATES (ZERO SCROLL JUMP)
+       ========================================================================== */
+    function getQty(key) {
+      const entry = state.cart.get(key);
+      return entry ? entry.qty : 0;
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+
+    function buildControlHtml(key, name, price) {
+      const qty = getQty(key);
+      const safeName = escapeAttr(name);
+      if (qty > 0) {
+        return `
+          <div class="menu-stepper" data-control-for="${key}">
+            <button type="button" class="step-btn step-dec" data-action="dec" data-key="${key}" aria-label="Remove one ${safeName}">&minus;</button>
+            <span class="step-qty" aria-live="polite">${qty}</span>
+            <button type="button" class="step-btn step-inc" data-action="inc" data-key="${key}" data-name="${safeName}" data-price="${price}" aria-label="Add one ${safeName}">+</button>
+          </div>
+        `;
+      }
+      return `
+        <button type="button" class="add-btn" data-control-for="${key}" data-action="inc"
+          data-key="${key}" data-name="${safeName}" data-price="${price}"
+          aria-label="Add one ${safeName}">+</button>
+      `;
+    }
+
+    function syncMenuControlInPlace(key) {
+      document.querySelectorAll(`[data-control-for="${CSS.escape(key)}"]`).forEach(el => {
+        const qty = getQty(key);
+        const variantPill = el.closest(".variant-pill");
+        if (variantPill) variantPill.classList.toggle("has-qty", qty > 0);
+        const name = el.dataset.name || el.querySelector("[data-name]")?.dataset.name || "";
+        const price = el.dataset.price || el.querySelector("[data-price]")?.dataset.price || "0";
+        el.outerHTML = buildControlHtml(key, name, price);
+      });
+    }
+
+    function matchesDiet(diet) {
+      if (state.dietFilter === "all") return true;
+      if (diet === "unknown") return false;
+      return diet === state.dietFilter;
+    }
+
+    function renderMenu() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      menuContainerEl.innerHTML = MENU_DATA.map(group => {
+        if (group.items.length === 0) {
+          if (q || state.dietFilter !== "all") return "";
+          visibleCount++;
+          return `
+            <section id="${slugify(group.category)}" data-category="${group.category}" class="category-group">
+              <h2 class="category-title"><span>${catLabel(group.category)}</span></h2>
+              <div class="empty-card">
+                <p>${t("drinksEmpty")}</p>
+                <a href="tel:${CONFIG.phone.replace(/[^0-9+]/g, "")}" class="btn btn-secondary">${t("callUs")}</a>
+              </div>
+            </section>
+          `;
+        }
+
+        const filtered = group.items.filter(item => {
+          const itemDietMatches = matchesDiet(item.diet);
+          const matchingVars = item.variants ? item.variants.filter(v => matchesDiet(v.diet)) : [];
+          const dietOk = item.variants ? matchingVars.length > 0 : itemDietMatches;
+          if (!dietOk) return false;
+
+          if (!q) return true;
+          return (
+            item.name.toLowerCase().includes(q) ||
+            (item.desc && item.desc.toLowerCase().includes(q)) ||
+            group.category.toLowerCase().includes(q) ||
+            (item.variants && item.variants.some(v => v.label.toLowerCase().includes(q)))
+          );
+        });
+
+        if (!filtered.length) return "";
+        visibleCount += filtered.length;
+
+        const cards = filtered.map(item => {
+          const popBadge = item.popular ? `<span class="popular-pill">${t("popular")}</span>` : "";
+
+          if (item.variants) {
+            const visibleVars = item.variants.filter(v => matchesDiet(v.diet));
+            const varsHtml = visibleVars.map(v => {
+              const key = `${item.id}::${v.label}`;
+              const fullName = `${item.name} (${v.label})`;
+              const qty = getQty(key);
+              return `
+                <div class="variant-pill ${qty > 0 ? "has-qty" : ""}">
+                  <div class="variant-left">
+                    <div class="variant-line-1">
+                      ${renderDietBadge(v.diet)}
+                      <span>${v.label}</span>
+                    </div>
+                    <span class="v-price">NPR ${v.price}</span>
+                  </div>
+                  <div class="action-slot">${buildControlHtml(key, fullName, v.price)}</div>
+                </div>
+              `;
+            }).join("");
+
+            return `
+              <article class="menu-card">
+                <div class="title-badges">
+                  <h3 class="item-name">${item.name}</h3>
+                  ${popBadge}
+                </div>
+                ${item.desc ? `<p class="item-desc">${item.desc}</p>` : ""}
+                <div class="variants-row">${varsHtml}</div>
+              </article>
+            `;
+          }
+
+          return `
+            <article class="menu-card">
+              <div class="card-top">
+                <div class="card-info">
+                  <div class="title-badges">
+                    <h3 class="item-name">${item.name}</h3>
+                    ${renderDietBadge(item.diet)}${popBadge}
+                  </div>
+                  <div class="item-price-line">NPR ${item.price}</div>
+                  ${item.desc ? `<p class="item-desc">${item.desc}</p>` : ""}
+                </div>
+                <div class="action-slot">${buildControlHtml(item.id, item.name, item.price)}</div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section id="${slugify(group.category)}" data-category="${group.category}" class="category-group">
+            <h2 class="category-title">
+              <span>${catLabel(group.category)}</span>
+              <span class="category-count">${filtered.length}</span>
+            </h2>
+            <div class="menu-grid">${cards}</div>
+          </section>
+        `;
+      }).join("");
+
+      emptyStateEl.style.display = visibleCount === 0 ? "block" : "none";
+      setupCategoryObserver();
+    }
+
+    /* ==========================================================================
+       CART, ORDER SHEET & FOCUS TRAP ACCESSIBILITY
+       ========================================================================== */
+    const cartBarEl = document.getElementById("cartBar");
+    const orderSheetEl = document.getElementById("orderSheet");
+    const sheetBackdropEl = document.getElementById("sheetBackdrop");
+    const closeSheetBtn = document.getElementById("closeSheet");
+
+    function isSheetOpen() {
+      return orderSheetEl.classList.contains("open");
+    }
+
+    function addToCart(key, name, price) {
+      const item = state.cart.get(key);
+      if (item) item.qty += 1;
+      else state.cart.set(key, { key, name, price: Number(price), qty: 1, note: "" });
+      updateCartBar();
+      syncMenuControlInPlace(key);
+      if (isSheetOpen()) renderSheetItems();
+    }
+
+    function changeQty(key, delta) {
+      const item = state.cart.get(key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart.delete(key);
+      updateCartBar();
+      syncMenuControlInPlace(key);
+      if (isSheetOpen()) renderSheetItems();
+      if (state.cart.size === 0) closeSheet();
+    }
+
+    function getCartTotals() {
+      let count = 0, total = 0;
+      state.cart.forEach(i => { count += i.qty; total += i.price * i.qty; });
+      return { count, total };
+    }
+
+    function updateCartBar() {
+      const { count, total } = getCartTotals();
+      const hasItems = count > 0;
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = `NPR ${total}`;
+      document.getElementById("sheetTotal").textContent = `NPR ${total}`;
+      cartBarEl.classList.toggle("visible", hasItems);
+      if (hasItems) {
+        cartBarEl.removeAttribute("inert");
+        cartBarEl.removeAttribute("aria-hidden");
+      } else {
+        cartBarEl.setAttribute("inert", "");
+        cartBarEl.setAttribute("aria-hidden", "true");
+      }
+    }
+
+    function renderSheetItems() {
+      const listEl = document.getElementById("cartItemsList");
+      if (!state.cart.size) {
+        listEl.innerHTML = `<p style="color:var(--muted);text-align:center;padding:16px 0;">${t("emptyCart")}</p>`;
+        return;
+      }
+      listEl.innerHTML = Array.from(state.cart.values()).map(item => `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-sub">NPR ${item.price} &times; ${item.qty} = NPR ${item.price * item.qty}</div>
+            </div>
+            <div class="qty-box">
+              <button type="button" class="qty-btn" data-action="dec" data-key="${item.key}" aria-label="Remove one ${escapeAttr(item.name)}">&minus;</button>
+              <span class="qty-val">${item.qty}</span>
+              <button type="button" class="qty-btn" data-action="inc" data-key="${item.key}" aria-label="Add one ${escapeAttr(item.name)}">+</button>
+            </div>
+          </div>
+          <input type="text" class="item-note-input" data-note-key="${item.key}"
+            value="${escapeAttr(item.note)}" placeholder="${t("specialNotePlaceholder")}" />
+        </div>
+      `).join("");
+    }
+
+    function openSheet() {
+      if (!state.cart.size) return;
+      renderSheetItems();
+      syncClosedOrderUI();
+      orderSheetEl.removeAttribute("inert");
+      orderSheetEl.classList.add("open");
+      sheetBackdropEl.classList.add("open");
+      closeSheetBtn.focus();
+    }
+
+    function closeSheet() {
+      if (!isSheetOpen()) return;
+      orderSheetEl.classList.remove("open");
+      sheetBackdropEl.classList.remove("open");
+      orderSheetEl.setAttribute("inert", "");
+      if (state.cart.size > 0) cartBarEl.focus();
+    }
+
+    orderSheetEl.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || !isSheetOpen()) return;
+      const focusables = Array.from(
+        orderSheetEl.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    /* ==========================================================================
+       EVENT LISTENERS
+       ========================================================================== */
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (btn) jumpToCategory(btn.dataset.cat);
+    });
+
+    const searchInput = document.getElementById("menuSearch");
+    const clearBtn = document.getElementById("clearSearch");
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      clearBtn.classList.toggle("visible", state.searchQuery.length > 0);
+      renderMenu();
+    });
+    clearBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      searchInput.value = "";
+      clearBtn.classList.remove("visible");
+      renderMenu();
+    });
+
+    document.getElementById("dietChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".diet-chip");
+      if (!chip) return;
+      state.dietFilter = chip.dataset.diet;
+      document.querySelectorAll(".diet-chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderMenu();
+    });
+
+    menuContainerEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action][data-key]");
+      if (!btn) return;
+      const { action, key, name, price } = btn.dataset;
+      if (action === "inc") {
+        if (state.cart.has(key)) changeQty(key, 1);
+        else addToCart(key, name, price);
+      } else if (action === "dec") {
+        changeQty(key, -1);
+      }
+    });
+
+    cartBarEl.addEventListener("click", openSheet);
+    cartBarEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openSheet();
+      }
+    });
+    closeSheetBtn.addEventListener("click", closeSheet);
+    sheetBackdropEl.addEventListener("click", closeSheet);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+
+    const cartItemsList = document.getElementById("cartItemsList");
+    cartItemsList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action][data-key]");
+      if (!btn) return;
+      const { key, action } = btn.dataset;
+      changeQty(key, action === "inc" ? 1 : -1);
+      if (isSheetOpen()) {
+        const targetBtn = cartItemsList.querySelector(
+          `[data-key="${CSS.escape(key)}"][data-action="${CSS.escape(action)}"]`
+        );
+        if (targetBtn) targetBtn.focus();
+      }
+    });
+    cartItemsList.addEventListener("input", (e) => {
+      if (e.target.dataset.noteKey) {
+        const entry = state.cart.get(e.target.dataset.noteKey);
+        if (entry) entry.note = e.target.value;
+      }
+    });
+
+    document.querySelector(".order-type-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".type-btn");
+      if (!btn) return;
+      state.orderType = btn.dataset.type;
+      document.querySelectorAll(".type-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("fieldDineIn").style.display = state.orderType === "Dine-in" ? "block" : "none";
+      document.getElementById("fieldTakeaway").style.display = state.orderType === "Takeaway" ? "block" : "none";
+      document.getElementById("fieldDelivery").style.display = state.orderType === "Delivery" ? "grid" : "none";
+    });
+
+    document.getElementById("sendWhatsApp").addEventListener("click", () => {
+      if (!state.cart.size) return;
+      const { total } = getCartTotals();
+      const name = document.getElementById("customerName").value.trim();
+      const lines = [
+        `*New ${state.orderType} Order — ${CONFIG.name}*`,
+        "------------------------------"
+      ];
+      if (!state.isOpen) {
+        lines.push("(Scheduled for 7:00 AM opening)");
+      }
+      state.cart.forEach(item => {
+        lines.push(`${item.qty}x ${item.name} — NPR ${item.price * item.qty}`);
+        if (item.note.trim()) lines.push(`   _Note: ${item.note.trim()}_`);
+      });
+      lines.push("------------------------------");
+      lines.push(`*Total: NPR ${total}*`);
+      lines.push(`Order Type: ${state.orderType}`);
+      if (name) lines.push(`Name: ${name}`);
+
+      if (state.orderType === "Dine-in") {
+        const table = document.getElementById("tableNumber").value.trim();
+        if (table) lines.push(`Table: ${table}`);
+      } else if (state.orderType === "Takeaway") {
+        const pickup = document.getElementById("pickupTime").value.trim();
+        if (pickup) lines.push(`Pickup Time: ${pickup}`);
+      } else if (state.orderType === "Delivery") {
+        const addr = document.getElementById("deliveryAddress").value.trim();
+        const lm = document.getElementById("deliveryLandmark").value.trim();
+        if (addr) lines.push(`Address: ${addr}`);
+        if (lm) lines.push(`Landmark: ${lm}`);
+      }
+
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("bookError");
+      const name = document.getElementById("bookName").value.trim();
+      const guests = document.getElementById("bookGuests").value;
+      const date = document.getElementById("bookDate").value;
+      const time = document.getElementById("bookTime").value;
+      const nepalNow = getNepalNow();
+
+      if (!name) {
+        errEl.textContent = t("bookNameError");
+        errEl.style.display = "block";
+        return;
+      }
+      if (!date || date < nepalNow.dateStr) {
+        errEl.textContent = t("bookDateError");
+        errEl.style.display = "block";
+        return;
+      }
+
+      const [hh, mm] = time.split(":").map(Number);
+      const mins = hh * 60 + mm;
+      const minAllowed = CONFIG.openHour * 60;
+      const maxAllowed = Math.round(CONFIG.lastBookingHour * 60);
+
+      if (isNaN(mins) || mins < minAllowed || mins > maxAllowed) {
+        errEl.textContent = t("bookTimeError");
+        errEl.style.display = "block";
+        return;
+      }
+      if (date === nepalNow.dateStr && mins < nepalNow.totalMins + 30) {
+        errEl.textContent = t("bookPastError");
+        errEl.style.display = "block";
+        return;
+      }
+      errEl.style.display = "none";
+
+      const msg = [
+        `*Table Reservation Request — ${CONFIG.name}*`,
+        `Name: ${name}`,
+        `Guests: ${guests}`,
+        `Date: ${date}`,
+        `Time: ${time}`,
+        "(Please confirm availability)"
+      ].join("\n");
+
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: CONFIG.name,
+        text: `${CONFIG.name} — ${CONFIG.tagline}`,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (_) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        const btn = document.getElementById("shareBtn");
+        btn.textContent = t("copied");
+        setTimeout(() => { btn.textContent = t("shareSite"); }, 2000);
+      }
+    });
+
+    /* ==========================================================================
+       INITIALIZE
+       ========================================================================== */
+    initConfig();
+    initTimeAndTheme();
+    renderTabs();
+    renderMenu();
+    setInterval(updateTimeExperience, 60000);
+  </script>
+</body>
+</html>
